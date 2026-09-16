@@ -3,13 +3,26 @@ const pacientes = [];
 const formulario = document.getElementById('form-paciente');
 const tabela = document.getElementById('tabela-pacientes');
 const mensagemCarregando = document.getElementById('carregando');
+const contador = document.getElementById('count');
+var count = 0
+var localCount = 0;
 
 function adicionarPaciente(nome, email, nascimento) {
 	pacientes.push({ nome, email, nascimento });
 }
 
-function renderizarTabela() {
+function renderizarTabela(error) {
 	tabela.innerHTML = '';
+	contador.innerHTML = '';
+
+	if (error) {
+		tabela.innerHTML = `
+		<td>Tabela não possui dados</td>
+		<td></td>
+		<td></td>
+		`;
+		return;
+	}
 
 	pacientes.forEach((paciente) => {
 		const linha = document.createElement('tr');
@@ -19,6 +32,10 @@ function renderizarTabela() {
       <td>${formatarData(paciente.nascimento)}</td>
     `;
 		tabela.appendChild(linha);
+		contador.innerHTML = `
+		<td>Json: ${count}</td>
+		<td>Local: ${localCount}</td>
+		`;
 	});
 }
 
@@ -40,9 +57,14 @@ async function carregarPacientesIniciais() {
 
 		const dados = await resposta.json(); // converte a resposta em objeto JS
 
+		if (dados == "") {
+			renderizarTabela(true);
+		}
+
 		// Adiciona cada paciente vindo do arquivo ao nosso array local
 		dados.forEach((paciente) => {
 			adicionarPaciente(paciente.nome, paciente.email, paciente.nascimento);
+			count = count + 1;
 		});
 
 		renderizarTabela();
@@ -66,10 +88,11 @@ formulario.addEventListener('submit', (event) => {
 	const nascimento = document.getElementById('nascimento').value;
 
 	adicionarPaciente(nome, email, nascimento);
+	localCount = localCount + 1;
 	renderizarTabela();
 
 	formulario.reset();
 });
 
 // Assim que o script carrega, já dispara a busca dos dados iniciais
-carregarPacientesIniciais();
+setTimeout(carregarPacientesIniciais,1000);
