@@ -1,4 +1,4 @@
-const URL_API = 'http://localhost:3000/pacientes';
+const URL_API = 'https://ac-es8-2026-2-bertodo.onrender.com/pacientes';
 
 const formulario = document.getElementById('form-paciente');
 const tabela = document.getElementById('tabela-pacientes');
