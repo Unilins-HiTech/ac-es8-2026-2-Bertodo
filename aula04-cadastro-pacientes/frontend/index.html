@@ -21,15 +21,52 @@
         <label for="email" class="form-label">E-mail</label>
         <input type="email" class="form-control" id="email" required>
       </div>
-      <div class="col-md-2">
+      <div class="col-md-4">
         <label for="nascimento" class="form-label">Nascimento</label>
         <input type="date" class="form-control" id="nascimento" required>
       </div>
-      <div class="col-md-2 d-flex align-items-end gap-2">
+
+      <div class="col-md-2">
+        <label for="cep" class="form-label">CEP</label>
+        <input type="text" class="form-control" id="cep" maxlength="9" placeholder="00000-000">
+      </div>
+      <div class="col-md-4">
+        <label for="logradouro" class="form-label">Logradouro</label>
+        <input type="text" class="form-control" id="logradouro">
+      </div>
+      <div class="col-md-3">
+        <label for="bairro" class="form-label">Bairro</label>
+        <input type="text" class="form-control" id="bairro">
+      </div>
+      <div class="col-md-2">
+        <label for="cidade" class="form-label">Cidade</label>
+        <input type="text" class="form-control" id="cidade">
+      </div>
+      <div class="col-md-1">
+        <label for="uf" class="form-label">UF</label>
+        <input type="text" class="form-control" id="uf" maxlength="2">
+      </div>
+
+      <div class="col-12 d-flex gap-2">
         <button type="submit" id="btn-salvar" class="btn btn-primary">Salvar</button>
         <button type="button" id="btn-cancelar" class="btn btn-outline-secondary d-none">Cancelar</button>
       </div>
     </form>
+
+    <h2 class="h4 mb-3">Pacientes cadastrados</h2>
+    <p id="carregando" class="text-muted">Carregando pacientes...</p>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Nascimento</th>
+          <th>Endereço</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-pacientes"></tbody>
+    </table>
 
     <h2 class="h4 mb-3">Pacientes cadastrados</h2>
     <p id="carregando" class="text-muted">Carregando pacientes...</p>

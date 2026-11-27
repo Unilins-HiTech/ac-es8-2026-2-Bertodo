@@ -7,7 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const COLUNAS = 'id, nome, email, nascimento';
+const COLUNAS = 'id, nome, email, nascimento, cep, logradouro, bairro, cidade, uf';
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function idValido(id) {
@@ -74,7 +74,7 @@ app.get('/pacientes/:id', async (req, res) => {
 });
 
 app.post('/pacientes', async (req, res) => {
-  const { nome, email, nascimento } = req.body ?? {};
+  const { nome, email, nascimento, cep, logradouro, bairro, cidade, uf } = req.body ?? {};
 
   if (!nome || !email || !nascimento) {
     return res.status(400).json({ erro: 'Nome, e-mail e nascimento são obrigatórios' });
@@ -86,10 +86,10 @@ app.post('/pacientes', async (req, res) => {
 
   try {
     const resultado = await pool.query(
-      `INSERT INTO pacientes (nome, email, nascimento)
-       VALUES ($1, $2, $3)
+      `INSERT INTO pacientes (nome, email, nascimento, cep, logradouro, bairro, cidade, uf)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
        RETURNING ${COLUNAS}`,
-      [nome, email, nascimento]
+      [nome, email, nascimento, cep ?? null, logradouro ?? null, bairro ?? null, cidade ?? null, uf ?? null]
     );
 
     res.status(201).json(resultado.rows[0]);
@@ -105,7 +105,7 @@ app.put('/pacientes/:id', async (req, res) => {
     return res.status(400).json({ erro: 'ID inválido' });
   }
 
-  const { nome, email, nascimento } = req.body ?? {};
+  const { nome, email, nascimento, cep, logradouro, bairro, cidade, uf } = req.body ?? {};
 
   if (!nome || !email || !nascimento) {
     return res.status(400).json({ erro: 'Nome, e-mail e nascimento são obrigatórios' });
@@ -118,10 +118,11 @@ app.put('/pacientes/:id', async (req, res) => {
   try {
     const resultado = await pool.query(
       `UPDATE pacientes
-          SET nome = $1, email = $2, nascimento = $3
-        WHERE id = $4
+          SET nome = $1, email = $2, nascimento = $3,
+              cep = $4, logradouro = $5, bairro = $6, cidade = $7, uf = $8
+        WHERE id = $9
         RETURNING ${COLUNAS}`,
-      [nome, email, nascimento, id]
+      [nome, email, nascimento, cep ?? null, logradouro ?? null, bairro ?? null, cidade ?? null, uf ?? null, id]
     );
 
     if (resultado.rowCount === 0) {
@@ -172,7 +173,6 @@ app.patch('/pacientes/:id', async (req, res) => {
   }
 });
 
-// DELETE
 app.delete('/pacientes/:id', async (req, res) => {
   const id = Number(req.params.id);
 
